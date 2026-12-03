@@ -407,7 +407,7 @@ static void console_handle_line(char *line, uint32_t now)
     if (!UART_Console_ApplySetpoint(voltage_mV, current_mA))
     {
       (void)UART_Protocol_QueueText(
-          "NACK RANGE V=0.000..27.000V I=0.000..5.000A\r\n");
+          "NACK RANGE V=0.000..30.000V I=0.000..5.000A\r\n");
       return;
     }
     (void)snprintf(response, sizeof(response),

@@ -13,7 +13,7 @@ code+=s[start:end]+'''\nint main(void){
  assert(Control_VoltageToDacRaw(8)==0);
  assert(Control_VoltageToDacRaw(UINT32_MAX)==UINT16_MAX);
  unsigned last=0;
- for(unsigned mv=0;mv<=27000;++mv){
+ for(unsigned mv=0;mv<=30000;++mv){
   unsigned code=Control_VoltageToDacRaw(mv);
   assert(code>=last);last=code;
   if(mv>=10){
@@ -32,4 +32,4 @@ with tempfile.TemporaryDirectory() as d:
  p=Path(d);(p/'test.c').write_text(code)
  subprocess.run(['cc','-std=c11','-Wall','-Wextra','-Werror',str(p/'test.c'),'-lm','-o',str(p/'test')],check=True)
  subprocess.run([str(p/'test')],check=True)
-print('PASS: production CV DAC inverse fit, zero/OFF, saturation, monotonic 0-27 V and sweep predictions')
+print('PASS: production CV DAC inverse fit, zero/OFF, saturation, monotonic 0-30 V and sweep predictions')

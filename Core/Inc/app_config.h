@@ -8,7 +8,7 @@
 
 /* User-facing setpoint limits. */
 #define APP_VOLTAGE_MIN_MV                 0U
-#define APP_VOLTAGE_MAX_MV                 27000U
+#define APP_VOLTAGE_MAX_MV                 30000U
 #define APP_CURRENT_MIN_MA                 0U
 #define APP_CURRENT_MAX_MA                 5000U
 
