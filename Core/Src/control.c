@@ -1,5 +1,5 @@
 #include "control.h"
-#include "power_limit.h"
+#include "current_range.h"
 
 #include "app_config.h"
 #include "dac8562.h"
@@ -258,10 +258,11 @@ void Control_Task1ms(void)
   s_status.voltage_applied_mV = control_ramp(s_status.voltage_applied_mV,
                                              voltage_ramp_target,
                                              CONTROL_VOLTAGE_RAMP_MV_PER_MS);
-  current_cap_mA = PowerLimit_CurrentCapMa(s_status.voltage_target_mV,
-                                           s_status.voltage_applied_mV,
-                                           APP_POWER_MAX_MW,
-                                           APP_CURRENT_MAX_MA);
+  current_cap_mA = CurrentRange_CapMa(s_status.voltage_target_mV,
+                                      s_status.voltage_applied_mV,
+                                      APP_RANGE_VOLTAGE_MV,
+                                      APP_CURRENT_MAX_MA,
+                                      APP_CURRENT_HIGH_V_MAX_MA);
   if (current_ramp_target > current_cap_mA)
   {
     current_ramp_target = current_cap_mA;
