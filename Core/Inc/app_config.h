@@ -11,6 +11,8 @@
 #define APP_VOLTAGE_MAX_MV                 30000U
 #define APP_CURRENT_MIN_MA                 0U
 #define APP_CURRENT_MAX_MA                 5000U
+/* Output power cap through CC; acts above 27 V (4.5 A at 30 V). */
+#define APP_POWER_MAX_MW                   135000U
 
 /* Cooperative scheduler periods. */
 #define APP_CONTROL_PERIOD_MS              1U
@@ -46,12 +48,12 @@
 
 /*
  * Fan duty request sent to G4 (G4 owns FAN_PWM / FAN_TACH).
- * Duty is the higher of two lines: 0..150 W → 0..100 %, and
+ * Duty is the higher of two lines: 0..APP_POWER_MAX_MW → 0..100 %, and
  * 25.00..60.00 °C → 0..100 % on the hottest real NTC.
  * Every NTC missing, or the MOSFET NTC missing, uses the failsafe on
  * that axis. A hotter remaining sensor or real power can still go higher.
  */
-#define FAN_MAP_POWER_FULL_MW              150000U
+#define FAN_MAP_POWER_FULL_MW              APP_POWER_MAX_MW
 #define FAN_MAP_TEMP_OFF_CENTI_C           2500
 #define FAN_MAP_TEMP_FULL_CENTI_C          6000
 #define FAN_REQUEST_FAILSAFE_PERCENT       40U

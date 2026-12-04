@@ -1,4 +1,5 @@
 #include "control.h"
+#include "power_limit.h"
 
 #include "app_config.h"
 #include "dac8562.h"
@@ -231,6 +232,7 @@ void Control_Task1ms(void)
 {
   uint32_t voltage_ramp_target;
   uint32_t current_ramp_target;
+  uint32_t current_cap_mA;
 
   if (s_status.output_enabled
       && (HAL_GPIO_ReadPin(POWER_KILL_GPIO_Port, POWER_KILL_Pin)
@@ -256,9 +258,22 @@ void Control_Task1ms(void)
   s_status.voltage_applied_mV = control_ramp(s_status.voltage_applied_mV,
                                              voltage_ramp_target,
                                              CONTROL_VOLTAGE_RAMP_MV_PER_MS);
+  current_cap_mA = PowerLimit_CurrentCapMa(s_status.voltage_target_mV,
+                                           s_status.voltage_applied_mV,
+                                           APP_POWER_MAX_MW,
+                                           APP_CURRENT_MAX_MA);
+  if (current_ramp_target > current_cap_mA)
+  {
+    current_ramp_target = current_cap_mA;
+  }
   s_status.current_applied_mA = control_ramp(s_status.current_applied_mA,
                                              current_ramp_target,
                                              CONTROL_CURRENT_RAMP_MA_PER_MS);
+  /* Lowering the CC limit is always safe, so the cap acts at once. */
+  if (s_status.current_applied_mA > current_cap_mA)
+  {
+    s_status.current_applied_mA = current_cap_mA;
+  }
   control_update_mode();
   control_update_dac();
   control_update_vpre_request();
